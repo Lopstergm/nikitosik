@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Письмо Никите - Генератор чепухи</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0615;
+            --panel-bg: #191024;
+            --input-bg: #0f0916;
+            --border-color: #362147;
+            --accent-purple: #9b51e0;
+            --accent-pink: #d946ef;
+            --text-main: #f3e8ff;
+            --text-muted: #9ca3af;
+            --highlight-bg: #2d1645;
+            --highlight-text: #d8b4fe;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            /* Сетка на фоне */
+            background-image: 
+                linear-gradient(rgba(155, 81, 224, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(155, 81, 224, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Шапка */
+        .header {
+            padding: 20px 0;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .live-badge {
+            background: #ef4444;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+        }
+
+        .live-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0.3; }
+        }
+
+        .counter-badge {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Панель навигации (Табы) */
+        .nav-panel {
+            display: flex;
+            background: var(--panel-bg);
+            padding: 8px;
+            border-radius: 12px;
+            gap: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            box-shadow: 0 0 15px rgba(155, 81, 224, 0.4);
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #2a1b3d;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: #362147;
+        }
+
+        .nav-spacer {
+            flex-grow: 1;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .tab-btn.active {
+            background: #3a2251;
+            color: white;
+        }
+
+        /* Контейнеры вкладок */
+        .view-section {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .view-section.active {
+            display: flex;
+        }
+
+        /* Форма ввода */
+        .input-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-label span {
+            color: var(--accent-purple);
+            margin-right: 5px;
+        }
+
+        .dice-btn {
+            background: #3a2251;
+            border: none;
+            color: var(--accent-purple);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .dice-btn:hover {
+            background: var(--accent-purple);
+            color: white;
+        }
+
+        .input-field {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(155, 81, 224, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: #4b3b61;
+        }
+
+        /* Экран результата */
+        .result-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(155, 81, 224, 0.15);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 16px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .for-nikita {
+            background: rgba(155, 81, 224, 0.2);
+            color: var(--accent-pink);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .result-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e2d5f0;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .nav-panel {
+                flex-wrap: wrap;
+            }
+            .nav-spacer {
+                display: none;
+            }
+            .tab-btn {
+                flex-grow: 1;
+                text-align: center;
+                justify-content: center;
+            }
+            .title {
+                font-size: 24px;
+            }
+            .result-actions {
+                flex-direction: column;
+            }
+            .result-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-top">
+            <div class="live-badge">LIVE</div>
+            <div class="counter-badge" id="fill-counter">0 / 10 заполнено</div>
+        </div>
+        <h1 class="title">ПИСЬМО НИКИТЕ</h1>
+        <p class="subtitle">Новогодний интерактивный генератор Twitch-чепухи. Заполни поля или доверься случайному рандому!</p>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="nav-panel">
+        <button class="btn btn-primary" id="btn-rand-all">🎲 Рандомный трэш</button>
+        <button class="btn btn-secondary" id="btn-reset">↻ Сброс</button>
+        <div class="nav-spacer"></div>
+        <button class="btn tab-btn active" id="tab-questions" onclick="switchTab('questions')">Вопросы</button>
+        <button class="btn tab-btn" id="tab-result" onclick="switchTab('result')">Результат</button>
+    </nav>
+
+    <!-- Экран с вопросами -->
+    <main class="view-section active" id="view-questions">
+        <div id="inputs-container">
+            <!-- Поля будут сгенерированы через JS -->
+        </div>
+        <button class="btn btn-primary" style="margin-top: 10px; padding: 15px; justify-content: center; font-size: 16px;" onclick="generateResult()">✨ Сгенерировать письмо</button>
+    </main>
+
+    <!-- Экран с результатом -->
+    <main class="view-section" id="view-result">
+        <div class="result-card">
+            <div class="result-header">
+                <div class="result-title">✉️ РЕЗУЛЬТАТ ГЕНЕРАЦИИ ЧЕПУХИ</div>
+                <div class="for-nikita">Для: Никиты ✨</div>
+            </div>
+            
+            <div class="result-text" id="final-text">
+                <!-- Сюда вставится текст -->
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-secondary" onclick="switchTab('questions')">✏️ Редактировать ответы</button>
+                <button class="btn btn-primary" onclick="generateResult()">🎲 Другой рандом!</button>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script>
+    // Данные для полей (заголовки, плейсхолдеры и слова для рандома)
+    const fieldsData = [
+        { id: 1, label: "Как бы ты описал свой самый плохой день?", placeholder: "например: УЕБИЩНЫЙ", randoms: ["ИДИНАХУЙ", "НАХУЯТЫЭТОЖМЕШЬ", "САМДУМАЙБЛЯТЬ", "ЯСКАЗАЛ САМ ДУМАЙ", "ВОНЮЧИЙ", "Макота наэги"] },
+        { id: 2, label: "Имя известного человека", placeholder: "например: lopstergm", randoms: ["Илья Мэддисон", "Влад Савельев", "Evelone", "Куплинов", "Меллстрой", "пошёл нахуй"] },
+        { id: 3, label: "что можно покушать необычного", placeholder: "например: Оливье", randoms: ["Оливье", "пельмени", "шаурма", "пицца", "холодец", "мандарины"] },
+        { id: 4, label: "Громкий смешной звук", placeholder: "например: Взрыв хлопушки", randoms: ["Взрыв хлопушки", "крик мамы", "звук доната", "бит из тиктока", "храп", "сирена"] },
+        { id: 5, label: "напиши твое любиоме действие", placeholder: "например: нюхать трусы", randoms: ["нюхать трусы", "нюхать трусы 24/7", "пить трусы", "играть с трусами", "кричать на тиммейтов"] },
+        { id: 6, label: "Неожиданный подарок", placeholder: "например: гидравлический пресс", randoms: ["кактус", "носки", "мышь от Ардор", "мешок с деньгами", "червячок", "Макото Наэги мой любимыы мальчик на самом деле я считаю что он самый сочный"] },
+        { id: 7, label: "что самое смешное необычное можно выпить", placeholder: "например: кумыс", randoms: ["Энергетик", "кола", "кофе", "святой источник", "смузи", "слезы девственниц"] },
+        { id: 8, label: "Необычное место", placeholder: "например: комнаа мамы друга", randoms: ["на самом деле я тайно подглядываю за Бьякуей Тогами, слава богу никто это не узнает", "в подвале", "на Марсе", "в бане", "в Discord", "у мамы на кухне"] },
+        { id: 9, label: "Назови смешное слово чтобы прям животик рвало", placeholder: "например: верети", randoms: ["смайлики", "я фанат никиты", "верити", "верити", "верити", "боты"] },
+        { id: 10, label: "Пожелай что то ниикитосику", placeholder: "например: вечный п онос", randoms: ["нет все вечный понос", "много денег не желай", "здоровья тоже", "новый ПК ему нахуй не нужен", "бан", "ррдфвфывщффыщвшфвфыгфы"] }
+    ];
+
+    // Генерация HTML для полей ввода
+    const container = document.getElementById('inputs-container');
+    fieldsData.forEach(field => {
+        const card = document.createElement('div');
+        card.className = 'input-card';
+        card.innerHTML = `
+            <div class="input-header">
+                <div class="input-label"><span>#${field.id}</span> ${field.label}</div>
+                <button class="dice-btn" onclick="randomizeField(${field.id})" title="Случайное слово">🎲</button>
+            </div>
+            <input type="text" class="input-field" id="input-${field.id}" placeholder="${field.placeholder}" oninput="updateCounter()">
+        `;
+        container.appendChild(card);
+    });
+
+    // Переключение вкладок
+    function switchTab(tabName) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(`view-${tabName}`).classList.add('active');
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+    }
+
+    // Обновление счетчика заполненных полей
+    function updateCounter() {
+        let filled = 0;
+        fieldsData.forEach(field => {
+            if (document.getElementById(`input-${field.id}`).value.trim() !== '') {
+                filled++;
+            }
+        });
+        document.getElementById('fill-counter').innerText = `${filled} / 10 заполнено`;
+    }
+
+    // Рандом для одного поля
+    function randomizeField(id) {
+        const field = fieldsData.find(f => f.id === id);
+        const randomValue = field.randoms[Math.floor(Math.random() * field.randoms.length)];
+        document.getElementById(`input-${id}`).value = randomValue;
+        updateCounter();
+    }
+
+    // Кнопка "Рандомный трэш" (заполняет всё)
+    document.getElementById('btn-rand-all').addEventListener('click', () => {
+        fieldsData.forEach(field => {
+            const randomValue = field.randoms[Math.floor(Math.random() * field.randoms.length)];
+            document.getElementById(`input-${field.id}`).value = randomValue;
+        });
+        updateCounter();
+    });
+
+    // Кнопка "Сброс"
+    document.getElementById('btn-reset').addEventListener('click', () => {
+        fieldsData.forEach(field => {
+            document.getElementById(`input-${field.id}`).value = '';
+        });
+        updateCounter();
+        switchTab('questions');
+    });
+
+    // Генерация итогового текста
+    function generateResult() {
+        // Собираем значения (если пусто, ставим заглушку или рандом)
+        const vals = {};
+        fieldsData.forEach(field => {
+            let val = document.getElementById(`input-${field.id}`).value.trim();
+            if (!val) {
+                // Если поле не заполнено, берем рандомное слово
+                val = field.randoms[Math.floor(Math.random() * field.randoms.length)];
+            }
+            vals[field.id] = val;
+        });
+
+        // Шаблон текста (как на скриншоте)
+        const template = `
+            Привет, Никита! Я твой зритель, и я считаю что твой стрим самый <span class="highlight">${vals[1]}</span> на всем Твиче! Я думаю если бы <span class="highlight">${vals[2]}</span> зашёл сюда, он бы тебя захуячил.<br><br>
+            
+            Мы знаем, что ты настолько ебнутый что предпочитаешь вместо нормальной еды пожрать <span class="highlight">${vals[3]}</span>. Надеюсь однажды под оглушительный <span class="highlight">${vals[4]}</span> ты начнёшь исключительно <span class="highlight">${vals[5]}</span> 24 часа в сутки 7 дней в неделю без перерывов!<br><br>
+            
+            Будь я с тобой знаком, я бы  на день рождения подарил тебе — <span class="highlight">${vals[6]}</span>. Я знаю что стримеры - аристократы, но вместо красного вина ты решил хуярить <span class="highlight">${vals[7]}</span>.<br><br>
+            
+            Надеюсь тебя выселят родители и ты пойдешь жить в место под названием <span class="highlight">${vals[8]}</span>, где весёлые <span class="highlight">${vals[9]}</span> уже подготовили тебе пизды. от всей души желаю <span class="highlight">${vals[10]}</span> иди нахуй.
+        `;
+
+        document.getElementById('final-text').innerHTML = template;
+        
+        // Переключаемся на вкладку результат и скроллим наверх
+        switchTab('result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
